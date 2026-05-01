@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Men Of Style | Latest Drop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #121212;
+      --bg-elev: #191919;
+      --text: #f4efe6;
+      --muted: #c9bfae;
+      --accent: #f0c16f;
+      --accent-strong: #f6d28a;
+      --line: rgba(255, 255, 255, 0.12);
+      --shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(60% 45% at 15% 10%, rgba(240, 193, 111, 0.18), transparent 45%),
+        radial-gradient(45% 55% at 80% 5%, rgba(120, 120, 120, 0.14), transparent 60%),
+        linear-gradient(160deg, #0a0a0a, #121212 55%, #0a0a0a);
+    }
+
+    .page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 6px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 10, 10, 0.88);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.12em;
+      font-size: 1.6rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      position: relative;
+      padding-bottom: 0.3rem;
+      transition: color 180ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent-strong);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--accent-strong);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 0.7rem);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-elev);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.6rem;
+      min-width: 180px;
+      display: none;
+      box-shadow: 0 20px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.45rem 0.6rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible {
+      background: rgba(240, 193, 111, 0.18);
+      color: var(--accent-strong);
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .search {
+      position: relative;
+    }
+
+    .search input {
+      width: 180px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem 0.5rem 2rem;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .search span {
+      position: absolute;
+      left: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .icon-btn:hover,
+    .icon-btn:focus-visible {
+      border-color: rgba(240, 193, 111, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.35rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+      color: #0a0a0a;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    main {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+      padding: 2.8rem 0 3.4rem;
+      display: grid;
+      gap: 2.2rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: center;
+      animation: fadeUp 600ms ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.08em;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-strong);
+      font-size: 0.74rem;
+      margin: 0 0 0.6rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0.8rem 0 0;
+    }
+
+    .drop-timer {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .drop-timer span {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.78rem;
+    }
+
+    .drop-timer .countdown {
+      background: rgba(240, 193, 111, 0.22);
+      border-color: rgba(240, 193, 111, 0.65);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.3rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.7rem 1.2rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .btn.primary {
+      background: linear-gradient(120deg, var(--accent-strong), var(--accent));
+      color: #151515;
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn.secondary {
+      border-color: var(--line);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .trust-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .trust-row span {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 0.3rem 0.6rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 15, 15, 0.85);
+    }
+
+    .trust-bar h3 {
+      margin: 0 0 0.4rem;
+    }
+
+    .trust-bar p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.4rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.08em;
+      font-size: 2rem;
+    }
+
+    .drop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .drop-card {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .drop-card.featured {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .drop-media {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drop-media img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      transition: transform 240ms ease;
+    }
+
+    .drop-card.featured .drop-media img {
+      height: 320px;
+    }
+
+    .drop-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(240, 193, 111, 0.6);
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .drop-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .drop-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.75) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .drop-card:hover .drop-overlay {
+      opacity: 1;
+    }
+
+    .overlay-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.72rem;
+    }
+
+    .drop-body {
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .drop-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .drop-body h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .price {
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 0.2rem 0;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      border-radius: 999px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.72rem;
+      background: rgba(240, 193, 111, 0.15);
+      border: 1px solid rgba(240, 193, 111, 0.5);
+    }
+
+    .recently-viewed {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .recent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .recent-card {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+
+    .recent-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .recent-body {
+      padding: 0.8rem;
+    }
+
+    .recent-body h4 {
+      margin: 0 0 0.4rem;
+    }
+
+    .quick-view-modal {
+      width: min(860px, 92vw);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 0;
+      background: #0f0f0f;
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .quick-view-modal::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    .quick-view-modal img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      background: #0a0a0a;
+      display: block;
+    }
+
+    .modal-meta {
+      padding: 1rem 1rem 1.1rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .modal-meta h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .spec {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-inner {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+      }
+
+      .drop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .drop-card.featured {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .recent-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .drop-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .recent-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search input {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="Home.html">Men Of Style</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="Home.html">Home</a>
+        <a class="nav-link active" href="latest-drop.html">Shop</a>
+        <div class="dropdown">
+          <a class="nav-link" href="categories.html">Categories</a>
+          <div class="dropdown-menu" role="menu">
+            <a href="categories.html">Tees</a>
+            <a href="categories.html">Outerwear</a>
+            <a href="categories.html">Caps</a>
+            <a href="categories.html">Shoes</a>
+          </div>
+        </div>
+        <a class="nav-link" href="featured.html">Featured</a>
+        <a class="nav-link" href="curate.html">How We Curate</a>
+        <a class="nav-link" href="reviews.html">Reviews</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search">
+          <span>⌕</span>
+          <input type="search" placeholder="Search drop" aria-label="Search" />
+        </div>
+        <button class="icon-btn" type="button" aria-label="Cart">
+          Cart
+          <span class="cart-count">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="kicker">Latest Drop 07</p>
+        <h1>Midnight Archive</h1>
+        <p class="lead">Only one of each. Condition graded. No restocks. The archive goes fast.</p>
+        <div class="drop-timer">
+          <span>Only 1 Available</span>
+          <span class="countdown">Next drop in 02:14:36</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#drop-grid">Shop Drop Now</a>
+          <button class="btn secondary" type="button">View Lookbook</button>
+        </div>
+        <div class="trust-row">
+          <span>Authentic Vintage Guarantee</span>
+          <span>Quality Checked</span>
+          <span>Only 1 Available</span>
+        </div>
+      </div>
+      <img src="../../img/banner/parallax.jpg" alt="Curated drop hero" />
+    </section>
+
+    <section class="trust-bar">
+      <div>
+        <h3>Authentic Vintage Guarantee</h3>
+        <p>Every piece verified in-hand before it hits the drop.</p>
+      </div>
+      <div>
+        <h3>Quality Checked</h3>
+        <p>Condition graded and measured with a fit card.</p>
+      </div>
+      <div>
+        <h3>No Restocks</h3>
+        <p>Once sold, it is gone for good.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Drop 07 Pieces</h2>
+        <span class="meta">One seller · One of each</span>
+      </div>
+      <div class="drop-grid" id="drop-grid">
+        <article class="drop-card featured" data-name="Vintage Carhartt Detroit" data-price="P 1,250" data-condition="Condition 9/10" data-size="Size L (Boxy)" data-measure="Pit to pit 23in · Length 27.5in" data-brand="Carhartt">
+          <div class="drop-media">
+            <img src="../../img/clothes/1.jpg" alt="Vintage Carhartt Detroit" />
+            <div class="drop-overlay">
+              <span class="tag">Featured</span>
+              <div class="overlay-actions">
+                <button class="btn secondary quick-view" type="button">Quick View</button>
+                <button class="btn primary" type="button">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="drop-body">
+            <div class="drop-top">
+              <h3>Vintage Carhartt Detroit</h3>
+              <span class="price">P 1,250</span>
+            </div>
+            <div class="divider"></div>
+            <p class="meta">Condition 9/10 · Size L (Boxy)</p>
+            <p class="meta">Pit to pit 23in · Length 27.5in</p>
+            <span class="brand-tag">Carhartt</span>
+          </div>
+        </article>
+        <article class="drop-card" data-name="1998 Graphic Tee" data-price="P 820" data-condition="Condition 8/10" data-size="Size M (Cropped)" data-measure="Chest 21in · Length 26in" data-brand="Stussy">
+          <div class="drop-media">
+            <img src="../../img/new/4.jpg" alt="1998 Graphic Tee" />
+            <div class="drop-overlay">
+              <span class="tag">Only 1 Available</span>
+              <div class="overlay-actions">
+                <button class="btn secondary quick-view" type="button">Quick View</button>
+                <button class="btn primary" type="button">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="drop-body">
+            <div class="drop-top">
+              <h3>1998 Graphic Tee</h3>
+              <span class="price">P 820</span>
+            </div>
+            <div class="divider"></div>
+            <p class="meta">Condition 8/10 · Size M (Cropped)</p>
+            <p class="meta">Chest 21in · Length 26in</p>
+            <span class="brand-tag">Stussy</span>
+          </div>
+        </article>
+        <article class="drop-card" data-name="Retro Runner 2003" data-price="P 1,360" data-condition="Condition 9/10" data-size="US 10" data-measure="Insole 28cm" data-brand="Nike">
+          <div class="drop-media">
+            <img src="../../img/shoes/3.jpg" alt="Retro Runner 2003" />
+            <div class="drop-overlay">
+              <span class="tag">Only 1 Available</span>
+              <div class="overlay-actions">
+                <button class="btn secondary quick-view" type="button">Quick View</button>
+                <button class="btn primary" type="button">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="drop-body">
+            <div class="drop-top">
+              <h3>Retro Runner 2003</h3>
+              <span class="price">P 1,360</span>
+            </div>
+            <div class="divider"></div>
+            <p class="meta">Condition 9/10 · US 10</p>
+            <p class="meta">Insole 28cm</p>
+            <span class="brand-tag">Nike</span>
+          </div>
+        </article>
+        <article class="drop-card" data-name="Washed Script Cap" data-price="P 480" data-condition="Condition 10/10" data-size="One size" data-measure="Adjustable strap" data-brand="Supreme">
+          <div class="drop-media">
+            <img src="../../img/wcap/2.jpg" alt="Washed Script Cap" />
+            <div class="drop-overlay">
+              <span class="tag">Only 1 Available</span>
+              <div class="overlay-actions">
+                <button class="btn secondary quick-view" type="button">Quick View</button>
+                <button class="btn primary" type="button">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="drop-body">
+            <div class="drop-top">
+              <h3>Washed Script Cap</h3>
+              <span class="price">P 480</span>
+            </div>
+            <div class="divider"></div>
+            <p class="meta">Condition 10/10 · One size</p>
+            <p class="meta">Adjustable strap</p>
+            <span class="brand-tag">Supreme</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="recently-viewed">
+      <div class="section-head">
+        <h2>Recently Viewed</h2>
+        <span class="meta">Keep eyes on the archive</span>
+      </div>
+      <div class="recent-grid">
+        <article class="recent-card">
+          <img src="../../img/shop/2.jpg" alt="Weekend Edit Set" />
+          <div class="recent-body">
+            <h4>Weekend Edit Set</h4>
+            <p class="meta">Condition 9/10 · Size M</p>
+          </div>
+        </article>
+        <article class="recent-card">
+          <img src="../../img/new/5.jpg" alt="Tailored Wool Coat" />
+          <div class="recent-body">
+            <h4>Tailored Wool Coat</h4>
+            <p class="meta">Condition 8/10 · Size L</p>
+          </div>
+        </article>
+        <article class="recent-card">
+          <img src="../../img/shoes/4.jpg" alt="Chunk Sole Sneakers" />
+          <div class="recent-body">
+            <h4>Chunk Sole Sneakers</h4>
+            <p class="meta">Condition 9/10 · US 9</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="quick-view-modal" id="quickViewModal">
+    <button type="button" class="close-modal" id="closeQuickView" aria-label="Close quick view">×</button>
+    <img id="quickViewImage" src="" alt="" />
+    <div class="modal-meta">
+      <h3 id="quickViewName"></h3>
+      <p id="quickViewPrice" class="price"></p>
+      <p id="quickViewCondition" class="spec"></p>
+      <p id="quickViewSize" class="spec"></p>
+      <p id="quickViewMeasure" class="spec"></p>
+      <p id="quickViewBrand" class="spec"></p>
+      <button class="btn primary" type="button">Add to Cart</button>
+    </div>
+  </dialog>
+
+  <script>
+    const quickViewButtons = document.querySelectorAll('.quick-view');
+    const modal = document.querySelector('#quickViewModal');
+    const modalClose = document.querySelector('#closeQuickView');
+    const modalImage = document.querySelector('#quickViewImage');
+    const modalName = document.querySelector('#quickViewName');
+    const modalPrice = document.querySelector('#quickViewPrice');
+    const modalCondition = document.querySelector('#quickViewCondition');
+    const modalSize = document.querySelector('#quickViewSize');
+    const modalMeasure = document.querySelector('#quickViewMeasure');
+    const modalBrand = document.querySelector('#quickViewBrand');
+
+    quickViewButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const card = button.closest('.drop-card');
+        if (!card || !modal) {
+          return;
+        }
+
+        const image = card.querySelector('img');
+        if (modalImage) {
+          modalImage.src = image ? image.src : '';
+          modalImage.alt = image ? image.alt : 'Product image';
+        }
+        if (modalName) {
+          modalName.textContent = card.dataset.name || '';
+        }
+        if (modalPrice) {
+          modalPrice.textContent = card.dataset.price || '';
+        }
+        if (modalCondition) {
+          modalCondition.textContent = card.dataset.condition || '';
+        }
+        if (modalSize) {
+          modalSize.textContent = card.dataset.size || '';
+        }
+        if (modalMeasure) {
+          modalMeasure.textContent = card.dataset.measure || '';
+        }
+        if (modalBrand) {
+          modalBrand.textContent = card.dataset.brand || '';
+        }
+
+        modal.showModal();
+      });
+    });
+
+    if (modalClose && modal) {
+      modalClose.addEventListener('click', () => {
+        modal.close();
+      });
+
+      modal.addEventListener('click', (event) => {
+        const box = modal.getBoundingClientRect();
+        const inside =
+          event.clientX >= box.left &&
+          event.clientX <= box.right &&
+          event.clientY >= box.top &&
+          event.clientY <= box.bottom;
+
+        if (!inside) {
+          modal.close();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

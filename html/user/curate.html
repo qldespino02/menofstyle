@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Men Of Style | How We Curate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #141414;
+      --text: #f3ede3;
+      --muted: #c6b9a6;
+      --accent: #f0c16f;
+      --line: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(10, 10, 10, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      position: relative;
+      padding-bottom: 0.3rem;
+      transition: color 180ms ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--accent);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 0.7rem);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.6rem;
+      min-width: 180px;
+      display: none;
+      box-shadow: 0 20px 32px rgba(0, 0, 0, 0.35);
+      z-index: 5;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.45rem 0.6rem;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      transition: background 160ms ease, color 160ms ease;
+    }
+
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible {
+      background: rgba(240, 193, 111, 0.18);
+      color: var(--accent);
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .search {
+      position: relative;
+    }
+
+    .search input {
+      width: 180px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem 0.5rem 2rem;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+
+    .search span {
+      position: absolute;
+      left: 0.7rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .icon-btn:hover,
+    .icon-btn:focus-visible {
+      border-color: rgba(240, 193, 111, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .cart-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.35rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #0a0a0a;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: var(--text);
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.12em;
+      font-size: 1.6rem;
+    }
+
+    main {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 2.6rem 0 3rem;
+      display: grid;
+      gap: 1.6rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.6rem;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      background: var(--bg-soft);
+      padding: 1.4rem;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 0.08em;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+    }
+
+    .lead {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.2rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 15, 15, 0.85);
+    }
+
+    .trust-bar h3 {
+      margin: 0 0 0.4rem;
+    }
+
+    .trust-bar p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .about-card {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.4rem;
+      padding: 1.4rem;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(16, 16, 16, 0.9);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .about-stats div {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 0.8rem;
+      text-align: center;
+    }
+
+    .about-stats h3 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    .about-stats p {
+      margin: 0.3rem 0 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .step {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 1rem;
+      background: #111111;
+    }
+
+    .step h3 {
+      margin: 0 0 0.4rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .nav-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+      }
+
+      .search input {
+        width: 100%;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-bar,
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="logo" href="Home.html">Men Of Style</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="Home.html">Home</a>
+        <a class="nav-link" href="latest-drop.html">Shop</a>
+        <div class="dropdown">
+          <a class="nav-link" href="categories.html">Categories</a>
+          <div class="dropdown-menu" role="menu">
+            <a href="categories.html">Tees</a>
+            <a href="categories.html">Outerwear</a>
+            <a href="categories.html">Caps</a>
+            <a href="categories.html">Shoes</a>
+          </div>
+        </div>
+        <a class="nav-link" href="featured.html">Featured</a>
+        <a class="nav-link active" href="curate.html">How We Curate</a>
+        <a class="nav-link" href="reviews.html">Reviews</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search">
+          <span>⌕</span>
+          <input type="search" placeholder="Search drop" aria-label="Search" />
+        </div>
+        <button class="icon-btn" type="button" aria-label="Cart">
+          Cart
+          <span class="cart-count">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>How We Curate</h1>
+        <p class="lead">Single-seller archive. Every piece sourced, verified, measured, and documented before it hits the drop.</p>
+      </div>
+      <img src="../../img/new/2.jpg" alt="Curation studio" />
+    </section>
+
+    <section class="trust-bar">
+      <div>
+        <h3>Authentic Vintage Guarantee</h3>
+        <p>Every piece verified in-hand before it hits the drop.</p>
+      </div>
+      <div>
+        <h3>Quality Checked</h3>
+        <p>Condition graded and measured with a fit card.</p>
+      </div>
+      <div>
+        <h3>No Restocks</h3>
+        <p>Once sold, it is gone for good.</p>
+      </div>
+    </section>
+
+    <section class="steps">
+      <article class="step">
+        <h3>Source & Select</h3>
+        <p>We hunt collector-grade pieces and keep only the rarest fits.</p>
+      </article>
+      <article class="step">
+        <h3>Quality Checked</h3>
+        <p>Condition scored, measurements confirmed, flaws documented.</p>
+      </article>
+      <article class="step">
+        <h3>Authentic Vintage Guarantee</h3>
+        <p>Labels, materials, and stitching verified before release.</p>
+      </article>
+    </section>
+
+    <section class="about-card">
+      <div>
+        <h2>Built For The Collector</h2>
+        <p class="lead">Men Of Style is a single-seller vintage studio. No third-party listings. Every item is individually sourced, measured, and photographed in-house.</p>
+      </div>
+      <div class="about-stats">
+        <div>
+          <h3>1</h3>
+          <p>Piece per item</p>
+        </div>
+        <div>
+          <h3>0</h3>
+          <p>Restocks</p>
+        </div>
+        <div>
+          <h3>48h</h3>
+          <p>Avg. sell-out time</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
